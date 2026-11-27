@@ -1,6 +1,6 @@
 # Hi, I'm Abdimaalik Sahal
 
-**Ex-Software Engineering Intern @ Hertility Health · Computer Science & Mathematics @ QMUL (Graduating 2027) · Targeting Graduate SWE Roles 2027**
+**Backend Software Engineer · Java & Spring Boot · CS & Mathematics @ QMUL (Predicted First, graduating 2027) · Seeking Graduate SWE roles in London**
 
 ---
 
@@ -12,15 +12,30 @@ My projects are designed around the failure modes that matter in production: ide
 
 ---
 
+## Experience
+
+### Software Engineering Intern — Hertility Health
+*June 2026 – July 2026 · Remote*
+
+- Opened **154 pull requests** with a **96% merge-to-production rate** across three production microservices in a six-week placement
+- Shipped **8+ full-stack features** end-to-end (Prisma/PostgreSQL → GraphQL → React/Next.js) used daily by clinicians
+- Found and fixed an authorization bypass on a clinical approval gate, and remediated an SSRF vulnerability in a file-download endpoint
+- Decoupled core account mutations from a third-party auth provider (Auth0) so operations complete correctly even when the external API fails
+- Moved scheduled background processing out of the request path into a dedicated cron service, and built a clinician audit-logging system with field-level redaction
+
+---
+
 ## Tech Stack
 
-**Languages:** Java · Python · SQL
+**Languages:** Java · TypeScript · Python · SQL
 
-**Backend:** Spring Boot · REST APIs · Spring Data JPA · RabbitMQ
+**Backend:** Spring Boot · REST APIs · Spring Data JPA · RabbitMQ · GraphQL
+
+**Frontend:** React · Next.js
 
 **Databases:** PostgreSQL · Redis · Flyway
 
-**Infrastructure:** Docker · Docker Compose · GitHub Actions (CI/CD) · Maven · Linux
+**Infrastructure:** AWS · Docker · Docker Compose · GitHub Actions (CI/CD) · Maven · Linux
 
 **Core Concepts:** Concurrency & Thread Safety · Idempotency · ACID Correctness · Async Messaging · System Design · OOP · Data Structures & Algorithms
 
@@ -66,4 +81,4 @@ Java backend system enforcing strict correctness guarantees across concurrent fi
 
 - LinkedIn: [abdimaalik-sahal](https://linkedin.com/in/abdimaalik-sahal-33bbab336/)
 - LeetCode: [shadow73688](https://leetcode.com/u/shadow73688/)
-- Email: abdimaaaali0k@gmail.com
+- Email: abdimaaaalik0@gmail.com
