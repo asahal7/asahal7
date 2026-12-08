@@ -55,7 +55,7 @@ Distributed job processing system built around the guarantees required for relia
 ### Clinic Scheduling & Waitlist Engine
 **Java · Spring Boot · PostgreSQL · Redis · Docker · Flyway**
 
-Spring Boot REST API for clinic appointment scheduling, built around the concurrency and correctness problems that make booking systems hard in practice. Prevents double-booking via pessimistic locking at the database level. Implements a waitlist engine with automated slot promotion when cancellations occur. PostgreSQL with Spring Data JPA for persistence, Redis cache-aside pattern for read-heavy endpoints, Dockerised for local development, and CI pipeline for automated testing.
+Spring Boot REST API for clinic appointment scheduling, built around the concurrency and correctness problems that make booking systems hard in practice. A stress test (2,000 concurrent requests from 200 clients) exposed a race condition causing 5–16 double bookings per run; fixed with per-clinician PostgreSQL advisory locks, bringing it to 0 double bookings at ~1,300 req/s, verified with Testcontainers against real PostgreSQL. Implements a waitlist engine with automated slot promotion when cancellations occur. PostgreSQL with Spring Data JPA for persistence, Redis cache-aside pattern for read-heavy endpoints, Dockerised for local development, and CI pipeline for automated testing.
 
 🔗 [View Repository](https://github.com/asahal7/clinic-scheduling-system)
 
