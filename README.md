@@ -46,7 +46,7 @@ My projects are designed around the failure modes that matter in production: ide
 ### Async Job Queue System
 **Java · Spring Boot · RabbitMQ · PostgreSQL · Docker Compose**
 
-Distributed job processing system built around the guarantees required for reliable async execution. Two-service architecture — an API service for job submission and a worker service for processing — communicating via RabbitMQ. Implements idempotent job processing to safely handle redelivered messages, a formal job state machine (pending → processing → complete/failed), and at-least-once delivery semantics. PostgreSQL for durable job state persistence, Docker Compose for full local orchestration of both services and infrastructure.
+Distributed job processing system built around the guarantees required for reliable async execution. Two-service architecture — an API service for job submission and a worker service for processing — communicating via RabbitMQ. Implements idempotent job processing to safely handle redelivered messages, a formal job state machine (pending → processing → complete/failed), and at-least-once delivery semantics. PostgreSQL for durable job state persistence, Docker Compose for full local orchestration of both services and infrastructure. Load-tested with 1,000 concurrent jobs across 100 competing consumers: 0 lost, 0 stuck, 0 duplicated, at 98% of the theoretical maximum throughput.
 
 🔗 [View Repository](https://github.com/asahal7/Async-Job-Queue-Engine)
 
@@ -64,7 +64,7 @@ Spring Boot REST API for clinic appointment scheduling, built around the concurr
 ### Transaction Processing & Risk Engine
 **Java · PostgreSQL · JDBC · JUnit 5 · Testcontainers · GitHub Actions**
 
-Java backend system enforcing strict correctness guarantees across concurrent financial transactions. Implements ACID transactions with row-level locking (`SELECT...FOR UPDATE`) to make invalid states such as overselling, negative balances, and invalid assets structurally unreachable. Transaction records are immutable and processing is idempotent via a persisted applied-transactions ledger, ensuring retried operations are safe by design. Integration-tested against a real PostgreSQL instance using Testcontainers, with a GitHub Actions CI/CD pipeline from day one.
+Java backend system enforcing strict correctness guarantees across concurrent financial transactions. Implements ACID transactions with row-level locking (`SELECT...FOR UPDATE`) to make invalid states such as overselling, negative balances, and invalid assets structurally unreachable. Transaction records are immutable and processing is idempotent via a persisted applied-transactions ledger, ensuring retried operations are safe by design. Stress-tested against a real PostgreSQL instance using Testcontainers: 4,000 concurrent transactions from 16 threads on a single contended row, each submitted twice to race a copy of itself, gave 0 double-applies, 0 lost updates and 0 oversells, with the final balance matching the ledger exactly. GitHub Actions CI/CD pipeline from day one.
 
 🔗 [View Repository](https://github.com/asahal7/transaction-risk-portfolio-engine)
 
